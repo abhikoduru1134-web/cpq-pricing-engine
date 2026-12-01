@@ -1,6 +1,6 @@
 /**
  * Pure pricing calculator: sites x visits x duration -> line DTOs.
- * No SOQL/DML. Rates are SYNTHETIC demonstration values only —
+ * No SOQL/DML. Rates are EXAMPLE demonstration values only —
  * in production, load rates from Custom Metadata / CPQ price rules.
  */
 public with sharing class PricingCalculator {
@@ -8,9 +8,9 @@ public with sharing class PricingCalculator {
     public class PricingException extends Exception {}
 
     public class RateCard {
-        public Decimal costPerVisit = 250;          // SYNTHETIC
-        public Decimal costPerSiteMonth = 1000;     // SYNTHETIC
-        public Decimal setupFeePerSite = 500;       // SYNTHETIC
+        public Decimal costPerVisit = 250;          // EXAMPLE
+        public Decimal costPerSiteMonth = 1000;     // EXAMPLE
+        public Decimal setupFeePerSite = 500;       // EXAMPLE
     }
 
     public class Inputs {
@@ -60,9 +60,9 @@ public with sharing class PricingCalculator {
         Result r = new Result();
         Decimal totalVisits = inputs.siteCount * inputs.visitsPerSite;
         Decimal siteMonths = inputs.siteCount * inputs.durationMonths;
-        r.lines.add(new LineDTO('Site setup (synthetic)', inputs.siteCount, rates.setupFeePerSite));
-        r.lines.add(new LineDTO('Monitoring visits (synthetic)', totalVisits, rates.costPerVisit));
-        r.lines.add(new LineDTO('Site management per month (synthetic)', siteMonths, rates.costPerSiteMonth));
+        r.lines.add(new LineDTO('Site setup (example)', inputs.siteCount, rates.setupFeePerSite));
+        r.lines.add(new LineDTO('Monitoring visits (example)', totalVisits, rates.costPerVisit));
+        r.lines.add(new LineDTO('Site management per month (example)', siteMonths, rates.costPerSiteMonth));
         for (LineDTO line : r.lines) r.grandTotal += line.total;
         return r;
     }

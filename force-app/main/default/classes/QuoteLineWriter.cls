@@ -2,7 +2,7 @@
  * Persists PricingCalculator DTOs as standard QuoteLineItems.
  * Deployable without the CPQ managed package. In a CPQ org, map the
  * same DTOs to SBQQ__QuoteLine__c — PricingCalculator does not change.
- * Caller supplies a PricebookEntry Id per line description (synthetic in tests).
+ * Caller supplies a PricebookEntry Id per line description (example in tests).
  */
 public with sharing class QuoteLineWriter {
 

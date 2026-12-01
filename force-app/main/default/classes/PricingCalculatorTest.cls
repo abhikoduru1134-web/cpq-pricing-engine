@@ -7,7 +7,7 @@ private class PricingCalculatorTest {
         PricingCalculator.Result r = PricingCalculator.calculate(
             new PricingCalculator.Inputs(10, 6, 12));
         System.assertEquals(3, r.lines.size());
-        System.assertEquals(140000, r.grandTotal, 'Synthetic hand-check: 5000 + 15000 + 120000');
+        System.assertEquals(140000, r.grandTotal, 'Sample hand-check: 5000 + 15000 + 120000');
     }
 
     @IsTest
@@ -28,18 +28,18 @@ private class PricingCalculatorTest {
 
     @IsTest
     static void writerCreatesLines() {
-        Account acc = new Account(Name = 'Synthetic Pricing Account');
+        Account acc = new Account(Name = 'Sample Pricing Account');
         insert acc;
         Opportunity opp = new Opportunity(
-            Name = 'Synthetic Pricing Opp', AccountId = acc.Id,
+            Name = 'Sample Pricing Opp', AccountId = acc.Id,
             StageName = 'Qualification', CloseDate = Date.today().addDays(30)
         );
         insert opp;
-        Quote q = new Quote(Name = 'Synthetic Quote', OpportunityId = opp.Id);
+        Quote q = new Quote(Name = 'Sample Quote', OpportunityId = opp.Id);
         insert q;
 
         Id stdPbId = Test.getStandardPricebookId();
-        Product2 prod = new Product2(Name = 'Synthetic Service', IsActive = true);
+        Product2 prod = new Product2(Name = 'Sample Service', IsActive = true);
         insert prod;
         PricebookEntry pbe = new PricebookEntry(
             Pricebook2Id = stdPbId, Product2Id = prod.Id, UnitPrice = 1, IsActive = true

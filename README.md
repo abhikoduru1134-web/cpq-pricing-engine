@@ -1,5 +1,9 @@
 # CPQ Pricing Engine (Apex Calculator)
 
+![Salesforce DX](https://img.shields.io/badge/Salesforce%20DX-00A1E0?logo=salesforce&logoColor=white) ![Apex](https://img.shields.io/badge/Apex-0176D3) ![CPQ](https://img.shields.io/badge/CPQ-0176D3) ![Tests: 1 class, 3 methods](https://img.shields.io/badge/tests-1%20class%20%7C%203%20methods-success)
+
+[![Deploy to Salesforce](https://raw.githubusercontent.com/afawcett/githubsfdeploy/master/deploy.png)](https://githubsfdeploy.herokuapp.com/?owner=abhikoduru1134-web&repo=cpq-pricing-engine)
+
 Apex pricing calculator: **sites × visits × duration → quote lines**, with tests and sample data. It turns spreadsheet proposal math into configurable, testable Apex. Rates in the samples are examples — plug in your own rate card.
 
 ## Problem
@@ -16,6 +20,15 @@ force-app/main/default/classes/
   QuoteLineWriter.cls          DTO -> QuoteLineItem persistence
   PricingCalculatorTest.cls    Math, edge cases, writer coverage
 samples/sample-input.json      Example input/output
+```
+
+```mermaid
+flowchart TD
+    A[Sites, visits, duration] --> B[PricingCalculator]
+    B --> C[LineDTO list and grand total]
+    C --> D[QuoteLineWriter]
+    D --> E[QuoteLineItem records]
+    E --> F[Quote for review]
 ```
 
 ## Decisions
